@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-ink-50 text-ink-900 antialiased;
+  word-break: keep-all;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  @apply bg-brand-200 text-ink-900;
+}
+
+/* 스크롤바 — 데스크톱에서만 은은하게 */
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(95, 107, 133, 0.28);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(95, 107, 133, 0.45);
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+.paper {
+  background-image: linear-gradient(180deg, #ffffff 0%, #fdfdfc 100%);
+  box-shadow:
+    0 1px 2px rgba(16, 24, 40, 0.05),
+    0 12px 28px -18px rgba(16, 24, 40, 0.35);
+}
+
+.paper-ruled {
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 27px,
+    rgba(95, 107, 133, 0.09) 28px
+  );
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.45;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+}
