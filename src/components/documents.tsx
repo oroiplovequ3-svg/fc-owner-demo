@@ -173,9 +173,9 @@ export function DocumentsSection() {
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <p className="text-[12.5px] font-bold text-ink-900">{meta.label}</p>
-                        <span className="rounded bg-ink-100 px-1.5 py-0.5 text-[9px] font-semibold text-ink-500">{meta.cycle}</span>
+                        <span className="hidden rounded bg-ink-100 px-1.5 py-0.5 text-[9px] font-semibold text-ink-500 sm:inline">{meta.cycle}</span>
                       </div>
-                      <p className="mt-0.5 text-[10.5px] text-ink-400">
+                      <p className="mt-0.5 truncate text-[10.5px] text-ink-400">
                         {doc.expiresAt
                           ? `만료 ${fmtDate(doc.expiresAt)}`
                           : doc.uploadedAt
@@ -184,7 +184,7 @@ export function DocumentsSection() {
                         {doc.fileName ? ` · ${doc.fileName}` : ""}
                       </p>
                     </div>
-                    <Badge tone={DOC_STATUS_META[doc.status].tone} dot>
+                    <Badge className="shrink-0" tone={DOC_STATUS_META[doc.status].tone} dot>
                       {DOC_STATUS_META[doc.status].label}
                     </Badge>
                     <Button
@@ -192,7 +192,7 @@ export function DocumentsSection() {
                       variant={doc.status === "done" ? "secondary" : "primary"}
                       onClick={() => setTarget(meta.key)}
                     >
-                      {doc.status === "done" ? "갱신 제출" : "제출"}
+                      {doc.status === "missing" ? "제출" : "갱신 제출"}
                     </Button>
                   </div>
                   {doc.status !== "done" ? (

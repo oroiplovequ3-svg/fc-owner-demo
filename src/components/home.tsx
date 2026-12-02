@@ -241,7 +241,7 @@ export function HomeSection({ onSection }: { onSection: (section: SectionKey) =>
           unit="건"
           foot={
             <>
-              <span className="font-semibold text-ink-700">최근 배포 {materials.length}건</span> · 확인 필요
+              <span className="font-semibold text-ink-700">최근 배포 {materials.length}건</span> · 미확인 {unread.length}건
             </>
           }
           onClick={() => onSection("materials")}
