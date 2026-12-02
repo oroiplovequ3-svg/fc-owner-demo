@@ -32,9 +32,14 @@ function Workspace() {
 
   if (!ready) return <LoadingScreen />;
 
+  const go = (next: SectionKey) => {
+    setSection(next);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+  };
+
   return (
-    <Shell section={section} onSection={setSection}>
-      {section === "home" ? <HomeSection onSection={setSection} /> : null}
+    <Shell section={section} onSection={go}>
+      {section === "home" ? <HomeSection onSection={go} /> : null}
       {section === "contract" ? <ContractSection /> : null}
       {section === "docs" ? <DocumentsSection /> : null}
       {section === "qsc" ? <QscSection /> : null}
